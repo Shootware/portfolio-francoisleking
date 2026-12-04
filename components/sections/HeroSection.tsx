@@ -280,20 +280,12 @@ export function HeroSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={shouldAnimate ? { opacity: 0, y: -10 } : { opacity: 0 }}
                         transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                        className={
-                          `hero-code-terminal ${activeTabConfig.content.type === "terminal" ? "hero-terminal" : ""}`
-                        }
+                        className="hero-code-terminal"
                         id={`panel-${activeTab}`}
                         role="tabpanel"
                         aria-labelledby={`tab-${activeTab}`}
                       >
-                        {activeTabConfig.content.type !== "terminal" && (
-                          <div className="terminal-meta">
-                            #{activeTabConfig.content.type === "code"
-                              ? ` ${activeTabConfig.label}`
-                              : " System Architecture"}
-                          </div>
-                        )}
+                        <div className="terminal-meta"># {activeTabConfig.label}</div>
                         <div className="terminal-lines">
                           {visibleLines.map((line, idx) => (
                             <motion.div
@@ -304,7 +296,7 @@ export function HeroSection() {
                               className="terminal-line"
                             >
                               <span className="line-number">{idx + 1}</span>
-                              <MemoizedHighlightLine line={line} type={activeTabConfig.content.type} />
+                              <MemoizedHighlightLine line={line} />
                             </motion.div>
                           ))}
                           <motion.span

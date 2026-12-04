@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { springs } from "@/lib/motion-tokens";
 import { useShouldAnimate } from "@/hooks/use-reduced-motion";
@@ -162,9 +162,59 @@ interface ProjectsSectionClientProps {
   projectsData: ProjectsData;
 }
 
+/* ── Sous-titre avec effet machine à écrire ── */
+function TypedSubtitle({
+  text,
+  start,
+  shouldAnimate,
+}: {
+  text: string;
+  start: boolean;
+  shouldAnimate: boolean;
+}) {
+  const [count, setCount] = useState(shouldAnimate ? 0 : text.length);
+
+  useEffect(() => {
+    if (!start || !shouldAnimate) {
+      return;
+    }
+
+    setCount(0);
+    let current = 0;
+    const id = setInterval(() => {
+      current += 1;
+      setCount(current);
+      if (current >= text.length) {
+        clearInterval(id);
+      }
+    }, 28);
+
+    return () => clearInterval(id);
+  }, [start, shouldAnimate, text]);
+
+  return (
+    <p
+      aria-label={text}
+      className="skills-subtitle mt-4 text-sm sm:text-base opacity-65 leading-relaxed min-h-[3.25rem]"
+    >
+      {text.slice(0, count)}
+      {start && count < text.length && (
+        <span
+          className="typing-cursor"
+          style={{ animation: "h-blink 1s infinite steps(2)", opacity: 1 }}
+        >
+          |
+        </span>
+      )}
+    </p>
+  );
+}
+
 export function ProjectsSectionClient({ projectsData }: ProjectsSectionClientProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory | "all">("all");
   const shouldAnimate = useShouldAnimate();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const headerInView = useInView(headerRef, { once: true, amount: 0.4 });
 
   const filteredProjects = activeFilter === "all"
     ? projectsData.items
@@ -174,17 +224,41 @@ export function ProjectsSectionClient({ projectsData }: ProjectsSectionClientPro
     <section id="projects" className="skills-section-unified py-24 sm:py-32">
       <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <motion.div
-          initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={springs.gentle}
+          ref={headerRef}
+          initial={shouldAnimate ? "hidden" : false}
+          whileInView="visible"
+          viewport={{ once: true }}
           className="mb-14 max-w-xl"
         >
-          <h2 className="skills-main-title text-4xl sm:text-5xl font-normal tracking-wide italic">
-            Ce que j'ai construit
-          </h2>
-          <p className="skills-subtitle mt-4 text-sm sm:text-base opacity-65 leading-relaxed">
-            Produits réels, architectures propres — chaque projet résout un vrai problème.
-          </p>
+          <div className="about-title-reveal">
+            <motion.h2
+              variants={{
+                hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              className="skills-main-title text-4xl sm:text-5xl font-normal tracking-wide italic"
+            >
+              Ce que j'ai construit
+            </motion.h2>
+          </div>
+          <motion.div
+            variants={{
+              hidden: { scaleX: 0 },
+              visible: { scaleX: 1, transition: { duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] } },
+            }}
+            className="about-title-underline"
+            aria-hidden="true"
+          />
+          <TypedSubtitle
+            text="Produits réels, architectures propres — chaque projet résout un vrai problème."
+            start={headerInView}
+            shouldAnimate={shouldAnimate}
+          />
         </motion.div>
 
         <motion.div

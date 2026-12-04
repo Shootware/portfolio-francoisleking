@@ -10,6 +10,7 @@ export const DEFAULT_PERSONAL = {
   email: "francois@abade.dev",
   location: "Yaoundé, Cameroon",
   avatar_url: "/photo.png",
+  resumeUrl: "https://drive.google.com/file/d/1ioubaPqkM6_DhTr_1uETYED2StrfQQ4R/view?usp=drive_link",
   socials: [
     { label: "GitHub", href: "https://github.com/Shootware", icon: "Github" },
     { label: "LinkedIn", href: "https://linkedin.com/in/francois-abade", icon: "Linkedin" },
@@ -21,9 +22,12 @@ export const DEFAULT_HERO = {
   lastName: "Abade",
   role: "Fullstack Developer",
   description: "I build performant, accessible web applications with modern technologies. Currently exploring the intersection of AI and developer experience.",
-  quote: "Code is poetry written for machines, but read by humans.",
-  ctaPrimary: { label: "View Work", href: "#experience" },
-  ctaSecondary: { label: "Get in Touch", href: "#contact" },
+  quote: "Le code est une poésie écrite pour les machines, mais lue par les humains.",
+  ctaPrimary: { label: "Voir mes projets", href: "#experience" },
+  ctaSecondary: {
+    label: "CV",
+    href: "https://drive.google.com/file/d/1ioubaPqkM6_DhTr_1uETYED2StrfQQ4R/view?usp=drive_link",
+  },
   stats: [
     { label: "Years Experience", value: "5+" },
     { label: "Projects Delivered", value: "20+" },

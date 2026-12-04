@@ -94,16 +94,8 @@ export function FooterClient({ personalData }: FooterClientProps) {
               className="inline-block mb-6 transition-opacity hover:opacity-80"
               aria-label="Retour en haut — François Leking"
             >
-              <span className="font-display font-bold text-2xl tracking-tight" style={{
-                backgroundImage: "linear-gradient(135deg, var(--color-accent-light), var(--color-accent))",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}>
-                FL
-              </span>
-              <span className="ml-1 text-base font-normal" style={{ color: "var(--color-subtle)" }}>
-                .dev
+              <span className="font-display font-bold text-2xl tracking-tight" style={{ color: "var(--hero-text-main)" }}>
+                ING ABADE
               </span>
             </Link>
             

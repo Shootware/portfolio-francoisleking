@@ -27,11 +27,14 @@
   --color-bg:            var(--window-bg);
   --color-border:        var(--window-border);
   --color-text-primary:  var(--hero-text-main);
+  --color-text:          var(--color-text-primary);
   --color-text-secondary: var(--hero-text-muted);
   --color-text-muted:    var(--hero-text-muted);
   --color-surface:       var(--window-bg);
   --color-surface-raised: var(--window-bg);
   --color-accent:        #8b5cf6;
+  --color-accent-light:  #a78bfa;
+  --color-accent-dim:    rgba(139, 92, 246, 0.14);
   --color-hover:         rgba(255, 255, 255, 0.08);
 
   --window-bar:    rgba(24, 24, 21, 0.9);
@@ -66,11 +69,14 @@
     --color-bg:             var(--window-bg);
     --color-border:         var(--window-border);
     --color-text-primary:   var(--hero-text-main);
+    --color-text:           var(--color-text-primary);
     --color-text-secondary: var(--hero-text-muted);
     --color-text-muted:     var(--hero-text-muted);
     --color-surface:        var(--window-bg);
     --color-surface-raised: var(--window-bg);
     --color-accent:         #8b5cf6;
+    --color-accent-light:   #7c3aed;
+    --color-accent-dim:     rgba(124, 58, 237, 0.1);
     --color-hover:          rgba(0, 0, 0, 0.08);
 
     --window-bar:    rgba(236, 236, 231, 0.9);
@@ -105,11 +111,14 @@
   --color-bg:             var(--window-bg);
   --color-border:         var(--window-border);
   --color-text-primary:   var(--hero-text-main);
+  --color-text:           var(--color-text-primary);
   --color-text-secondary: var(--hero-text-muted);
   --color-text-muted:     var(--hero-text-muted);
   --color-surface:        var(--window-bg);
   --color-surface-raised: var(--window-bg);
   --color-accent:         #8b5cf6;
+  --color-accent-light:   #7c3aed;
+  --color-accent-dim:     rgba(124, 58, 237, 0.1);
   --color-hover:          rgba(0, 0, 0, 0.08);
 
   --window-bar:    rgba(236, 236, 231, 0.9);
@@ -1685,8 +1694,7 @@ body {
 .about-stat-hint,  .about-value-desc  { color: var(--hero-text-muted); }
 
 .skills-section-unified {
-  background-color: transparent !important;
-  background-color: var(--about-card-bg) !important;
+  background-color: transparent;
 }
 
 .skills-grid-overlay {
@@ -1930,4 +1938,217 @@ body {
 
 .skills-section-unified .about-value-card {
   background-color: var(--about-card-bg) !important;
+}
+
+/* ============================================================
+   NAVBAR — hover / focus states
+   ============================================================ */
+
+.nav-link {
+  color: var(--color-muted);
+  font-weight: 400;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Underline animé : glisse de droite à gauche au survol */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--color-accent-light);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-text);
+  background-color: var(--color-hover);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* État actif : couleur pleine + indicateur animé (layoutId) */
+.nav-link-active {
+  color: var(--color-accent-light);
+  font-weight: 500;
+}
+
+.nav-link-active::after {
+  display: none;
+}
+
+.nav-icon-btn {
+  color: var(--color-muted);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-icon-btn:hover,
+.nav-icon-btn:focus-visible {
+  color: var(--color-text);
+  background-color: var(--color-hover);
+}
+
+.nav-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.nav-cta {
+  background: var(--color-accent-dim);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-light);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  border-color: var(--color-accent-light);
+  box-shadow: 0 4px 24px rgba(139, 92, 246, 0.35);
+  transform: translateY(-1px);
+}
+
+.nav-cta:active {
+  transform: translateY(0);
+}
+
+.nav-mobile-link {
+  color: var(--color-muted);
+  transition: color 0.2s ease, background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nav-mobile-link:hover,
+.nav-mobile-link:focus-visible {
+  color: var(--color-text);
+  background-color: var(--color-hover);
+  padding-left: 1.25rem;
+}
+
+/* Accessibilité clavier */
+.nav-link:focus-visible,
+.nav-icon-btn:focus-visible,
+.nav-cta:focus-visible,
+.nav-mobile-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after,
+  .nav-icon-btn,
+  .nav-cta,
+  .nav-mobile-link {
+    transition: none;
+  }
+
+  .nav-cta:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   SKILLS — boutons catégories + zone définie
+   ============================================================ */
+
+.skills-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--window-border);
+  background: var(--hero-bg);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease,
+    background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skills-cat-btn:hover {
+  color: var(--color-text);
+  border-color: var(--skill-accent, var(--color-accent-light));
+}
+
+.skills-cat-btn.active {
+  color: var(--skill-accent, var(--color-accent-light));
+  border-color: var(--skill-accent, var(--color-accent));
+  background: var(--about-card-bg);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.12);
+}
+
+.skills-cat-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.skills-panel {
+  box-shadow: 0 4px 25px var(--window-shadow);
+}
+
+.skills-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--window-border);
+  background: var(--hero-bg);
+  transition: border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skills-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--skill-accent, var(--color-accent));
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.15);
+}
+
+.skills-pill-name {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--hero-text-main);
+  white-space: nowrap;
+}
+
+.skills-pill-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.skills-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--window-border);
+}
+
+.skills-pill-dot.on {
+  background: var(--skill-accent, var(--color-accent));
+}
+
+/* ============================================================
+   ABOUT — apparition du titre « Qui suis-je ? »
+   ============================================================ */
+
+.about-title-reveal {
+  overflow: hidden;
+}
+
+.about-title-underline {
+  width: 72px;
+  height: 3px;
+  margin-top: 0.75rem;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  transform-origin: left;
 }

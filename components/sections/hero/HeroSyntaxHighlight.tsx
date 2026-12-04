@@ -1,7 +1,6 @@
 "use client";
 
 import React, { memo } from "react";
-import type { TabContent } from "./heroTabsConfig";
 
 /* ============================================================
    SYNTAX HIGHLIGHTING HELPER — Memoized Component
@@ -9,7 +8,6 @@ import type { TabContent } from "./heroTabsConfig";
 
 interface HighlightLineProps {
   line: string;
-  type: TabContent["type"];
 }
 
 const patternsCommon = [
@@ -28,23 +26,8 @@ const patternsCommon = [
   { regex: /\b([a-zA-Z_][\w]*)(?=\s*\()/g, className: "fn" },
 ];
 
-const patternsTerminal = [
-  { regex: /^#.*/g, className: "cmt" },
-  { regex: /\b(docker|kubectl|build|push|tag|set|image|deployment|rollout|status)\b/g, className: "kw" },
-  { regex: /-[a-zA-Z]+/g, className: "num" },
-];
-
-function getPatterns(type: TabContent["type"]): typeof patternsCommon {
-  switch (type) {
-    case "terminal":
-      return [...patternsCommon, ...patternsTerminal];
-    default:
-      return patternsCommon;
-  }
-}
-
-function highlightLine(line: string, type: TabContent["type"]): React.ReactNode {
-  const patterns = getPatterns(type);
+function highlightLine(line: string): React.ReactNode {
+  const patterns = patternsCommon;
   const lastIndex = 0;
   const matches: Array<{ start: number; end: number; className: string }> = [];
 
@@ -88,8 +71,8 @@ function highlightLine(line: string, type: TabContent["type"]): React.ReactNode 
   );
 }
 
-function HighlightLine({ line, type }: HighlightLineProps) {
-  return <>{highlightLine(line, type)}</>;
+function HighlightLine({ line }: HighlightLineProps) {
+  return <>{highlightLine(line)}</>;
 }
 
 export const MemoizedHighlightLine = memo(HighlightLine);

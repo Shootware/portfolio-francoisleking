@@ -153,15 +153,35 @@ export function AboutSectionClient({ aboutData, personalData }: AboutSectionClie
 
         {/* ── Header ── */}
         <motion.div
-          variants={fadeUp}
-          initial="hidden"
+          initial={shouldAnimate ? "hidden" : false}
           whileInView="visible"
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="about-title-serif font-serif italic text-4xl sm:text-5xl mt-5 font-normal tracking-wide">
-            Qui suis-je ?
-          </h2>
+          <div className="about-title-reveal">
+            <motion.h2
+              variants={{
+                hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: 0.8, ease: EASE },
+                },
+              }}
+              className="about-title-serif font-serif italic text-4xl sm:text-5xl mt-5 font-normal tracking-wide"
+            >
+              Qui suis-je ?
+            </motion.h2>
+          </div>
+          <motion.div
+            variants={{
+              hidden: { scaleX: 0 },
+              visible: { scaleX: 1, transition: { duration: 0.6, delay: 0.4, ease: EASE } },
+            }}
+            className="about-title-underline"
+            aria-hidden="true"
+          />
         </motion.div>
 
         {/* ════════════════════════════════════════════════════

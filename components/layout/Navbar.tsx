@@ -56,16 +56,8 @@ export function Navbar() {
     return (
       <header role="banner" className="fixed top-0 left-0 right-0 z-50 py-5" style={{ background: "transparent" }}>
         <nav aria-label="Navigation principale" className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-          <span className="font-display font-bold text-lg tracking-tight">
-            <span style={{
-              backgroundImage: "linear-gradient(135deg, var(--color-accent-light), var(--color-accent))",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}>FL</span>
-            <span className="ml-1 text-sm font-normal hidden sm:inline" style={{ color: "var(--color-subtle)" }}>
-              .dev
-            </span>
+          <span className="font-display font-bold text-lg tracking-tight" style={{ color: "var(--color-text)" }}>
+            ING ABADE
           </span>
         </nav>
       </header>
@@ -100,15 +92,7 @@ export function Navbar() {
           className="font-display font-bold text-lg tracking-tight transition-opacity hover:opacity-80"
           aria-label="Retour en haut de page"
         >
-          <span style={{
-            backgroundImage: "linear-gradient(135deg, var(--color-accent-light), var(--color-accent))",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}>FL</span>
-          <span className="ml-1 text-sm font-normal hidden sm:inline" style={{ color: "var(--color-subtle)" }}>
-            .dev
-          </span>
+          <span style={{ color: "var(--color-text)" }}>ING ABADE</span>
         </Link>
 
         {/* Liens desktop */}
@@ -121,17 +105,10 @@ export function Navbar() {
                 <Link
                   href={href}
                   aria-current={isActive ? "location" : undefined}
-                  className="relative px-3 py-1.5 text-sm rounded-md transition-colors block"
-                  style={{
-                    color: isActive ? "var(--color-accent-light)" : "var(--color-muted)",
-                    fontWeight: isActive ? 500 : 400,
-                  }}
-                  onMouseEnter={e => {
-                    if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-text)";
-                  }}
-                  onMouseLeave={e => {
-                    if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = "var(--color-muted)";
-                  }}
+                  className={cn(
+                    "nav-link relative block rounded-md px-3 py-1.5 text-sm",
+                    isActive && "nav-link-active"
+                  )}
                 >
                   {label}
                   {isActive && (
@@ -154,10 +131,7 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre"}
-            className="p-2 rounded-md transition-colors"
-            style={{ color: "var(--color-muted)" }}
-            onMouseEnter={e => (e.currentTarget.style.color = "var(--color-text)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "var(--color-muted)")}
+            className="nav-icon-btn p-2 rounded-md"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -165,14 +139,7 @@ export function Navbar() {
           {/* CTA desktop */}
           <Link
             href="#contact"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all"
-            style={{
-              background: "var(--color-accent-dim)",
-              border: "1px solid var(--color-accent)",
-              color: "var(--color-accent-light)",
-            }}
-            onMouseEnter={e => (e.currentTarget.style.opacity = "0.8")}
-            onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+            className="nav-cta hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium"
             aria-label="Me contacter"
           >
             Me contacter
@@ -184,10 +151,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="md:hidden p-2 rounded-md transition-colors"
-            style={{ color: "var(--color-muted)" }}
-            onMouseEnter={e => (e.currentTarget.style.color = "var(--color-text)")}
-            onMouseLeave={e => (e.currentTarget.style.color = "var(--color-muted)")}
+            className="nav-icon-btn md:hidden p-2 rounded-md"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -219,10 +183,7 @@ export function Navbar() {
                   <Link
                     href={href}
                     onClick={() => setMobileOpen(false)}
-                    className="block px-3 py-2.5 rounded-md text-sm transition-colors"
-                    style={{ color: "var(--color-muted)" }}
-                    onMouseEnter={e => (e.currentTarget.style.color = "var(--color-text)")}
-                    onMouseLeave={e => (e.currentTarget.style.color = "var(--color-muted)")}
+                    className="nav-mobile-link block px-3 py-2.5 rounded-md text-sm"
                   >
                     {label}
                   </Link>
@@ -232,12 +193,7 @@ export function Navbar() {
                 <Link
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2.5 rounded-lg text-sm font-medium text-center transition-all"
-                  style={{
-                    background: "var(--color-accent-dim)",
-                    border: "1px solid var(--color-accent)",
-                    color: "var(--color-accent-light)",
-                  }}
+                  className="nav-cta block px-3 py-2.5 rounded-lg text-sm font-medium text-center"
                 >
                   Me contacter
                 </Link>
