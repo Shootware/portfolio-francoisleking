@@ -2,11 +2,10 @@
 
 import { useRef, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
 import { useTheme } from "next-themes";
 import * as THREE from "three";
 import { motion, AnimatePresence } from "framer-motion";
-import { motionTokens, springs } from "@/lib/motion-tokens";
+import { motionTokens } from "@/lib/motion-tokens";
 import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 
 interface SceneTransitionProps {
@@ -644,7 +643,6 @@ export function TransitionLink({
   children,
   className = "",
   direction = "forward",
-  transitionType = "wipe",
 }: TransitionLinkProps) {
   const { triggerTransition } = useSceneTransition();
 
@@ -727,11 +725,6 @@ export function StaggerContainer({ children, className = "", delay = 0.1, stagge
         delayChildren: delay,
       },
     },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: motionTokens.distance.md },
-    visible: { opacity: 1, y: 0, transition: springs.gentle },
   };
 
   return (

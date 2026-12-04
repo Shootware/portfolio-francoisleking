@@ -11,16 +11,7 @@ import { motionTokens } from "@/lib/motion-tokens";
  * - Low-end device detection
  */
 export function useShouldAnimate(essential = false): boolean {
-  const prefersReduced = useReducedMotion();
-  const [isLowEnd, setIsLowEnd] = useState(false);
-
-  useEffect(() => {
-    if (typeof navigator !== "undefined") {
-      setIsLowEnd(navigator.hardwareConcurrency <= 4);
-    }
-  }, []);
-
-  // motionConfig.shouldAnimate internally checks prefersReduced and isLowEnd
+  // motionConfig.shouldAnimate internally checks prefersReduced and low-end devices
   return motionConfig.shouldAnimate({ essential });
 }
 

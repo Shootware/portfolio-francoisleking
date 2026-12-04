@@ -44,6 +44,22 @@ export async function loadAdminDataServer(): Promise<AdminSectionData> {
 
     if (error || !profile) return DEFAULT_DATA;
 
+    const profileSocials = (Array.isArray(profile.socials) ? profile.socials : [])
+      .map((social: { label?: string; href?: string; url?: string; icon?: string }) => ({
+        label: social.label || "Réseau",
+        href: social.href || social.url || "",
+        icon: social.icon || "Globe",
+      }))
+      .filter((social: { href: string }) => social.href.length > 0);
+    const flatSocials = [
+      { label: "GitHub", href: profile.github, icon: "Github" },
+      { label: "LinkedIn", href: profile.linkedin, icon: "Linkedin" },
+      { label: "Facebook", href: profile.facebook, icon: "Facebook" },
+      { label: "Instagram", href: profile.instagram, icon: "Instagram" },
+      { label: "Twitter / X", href: profile.twitter, icon: "Twitter" },
+      { label: "Site web", href: profile.website, icon: "Globe" },
+    ].filter((social) => typeof social.href === "string" && social.href.trim().length > 0);
+
     return {
       personal: {
         name: profile.name,
@@ -52,7 +68,10 @@ export async function loadAdminDataServer(): Promise<AdminSectionData> {
         email: profile.email,
         location: profile.location,
         avatar_url: profile.avatar_url,
-        socials: profile.socials,
+        resumeUrl: profile.resumeUrl,
+        // The admin form stores flat social fields while the public UI
+        // consumes the normalized socials array.
+        socials: profileSocials.length > 0 ? profileSocials : flatSocials,
       },
       hero: profile.hero_sections?.[0] || {},
       about: profile.about_sections?.[0] || {},

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, ArrowRight } from "lucide-react";
-import { motionTokens, springs } from "@/lib/motion-tokens";
+import { springs } from "@/lib/motion-tokens";
 import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 import { InteractiveCard } from "@/components/three/InteractiveCard";
 
@@ -39,7 +39,7 @@ const FILTER_TABS: { id: ProjectCategory | "all"; label: string }[] = [
   { id: "ai", label: "IA" },
 ];
 
-function ProjectCard({ project, shouldAnimate }: { project: Project; shouldAnimate: boolean }) {
+function ProjectCard({ project }: { project: Project }) {
   const [imgError, setImgError] = useState(false);
   const imageUrl = project.images?.[0] || project.image;
 
@@ -219,7 +219,7 @@ export function ProjectsSectionClient({ projectsData }: ProjectsSectionClientPro
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} shouldAnimate={shouldAnimate} />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </AnimatePresence>
         </motion.div>

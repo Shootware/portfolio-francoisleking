@@ -288,16 +288,16 @@ export function AdminFieldArray<T = Record<string, unknown>>({
   };
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
+    <div className="space-y-4">
+      <div className="flex items-end justify-between gap-4 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-card-header-bg)] p-4">
         <div>
-          <label className="text-xs font-mono font-bold tracking-wider uppercase text-[var(--admin-text-dim)] block mb-1">
+          <label className="text-sm font-semibold tracking-tight text-[var(--admin-text)] block mb-1">
             {label} <span className="text-[var(--admin-accent)]">({value.length})</span>
           </label>
           {description && <p className="text-xs text-[var(--admin-text-dim)]">{description}</p>}
         </div>
         {value.length < (maxItems || 999) && (
-          <Button variant="secondary" size="sm" onClick={addItem} className="gap-1.5">
+          <Button variant="primary" size="sm" onClick={addItem} className="gap-1.5 shadow-lg shadow-indigo-500/20">
             <Plus size={14} />
             Ajouter
           </Button>
@@ -318,8 +318,8 @@ export function AdminFieldArray<T = Record<string, unknown>>({
           >
             <div
               className={cn(
-                "flex items-center gap-3 p-3 rounded-xl border transition-all duration-200",
-                "bg-[var(--admin-card-bg)] border-[var(--admin-border)]",
+                "flex items-center gap-3 p-4 rounded-2xl border transition-all duration-200",
+                "bg-[var(--admin-card-bg)] border-[var(--admin-border)] shadow-sm",
                 "hover:border-[var(--admin-accent)]/50",
                 expandedIndex === index && "border-[var(--admin-accent)] bg-[var(--admin-accent)]/5"
               )}
@@ -333,7 +333,7 @@ export function AdminFieldArray<T = Record<string, unknown>>({
                   className="p-1.5 text-[var(--admin-text-dim)] hover:text-[var(--admin-accent)] transition-colors"
                   aria-label="Déplacer"
                 >
-                  <GripVertical size={16} />
+                  <GripVertical size={15} />
                 </button>
               )}
 
@@ -390,7 +390,7 @@ export function AdminFieldArray<T = Record<string, unknown>>({
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="mt-2 ml-10 mr-2 space-y-3 pb-2 border-l-2 border-[var(--admin-border)] pl-4"
+                  className="mt-3 ml-10 mr-2 grid gap-4 rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-input-bg)] p-5 pb-6 md:grid-cols-2"
                 >
                   {fields
                     .filter((f) => f.type !== "hidden")

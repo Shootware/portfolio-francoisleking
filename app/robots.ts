@@ -9,9 +9,11 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow:     "/",
-      disallow:  ["/api/"],   // empêche l'indexation des routes API
+      allow: "/",
+      disallow: ["/api/", "/admin/", "/auth/"],
     },
-    sitemap: `${process.env.NEXT_PUBLIC_SITE_URL || "https://ingabadefrancois.vercel.app"}/sitemap.xml`,
+    sitemap: `${
+      process.env.NEXT_PUBLIC_SITE_URL || "https://ingabadefrancois.vercel.app"
+    }/sitemap.xml`,
   };
 }

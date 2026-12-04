@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { motionTokens, springs } from "@/lib/motion-tokens";
-import { useShouldAnimate, useSafeMotion } from "@/hooks/use-reduced-motion";
+import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 
 interface InteractiveCardProps {
   children: React.ReactNode;
@@ -24,7 +24,6 @@ export function InteractiveCard({
   onClick,
 }: InteractiveCardProps) {
   const shouldAnimate = useShouldAnimate();
-  const safeMotion = useSafeMotion(motionTokens.distance.md);
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark" || !resolvedTheme;
   const [isHovered, setIsHovered] = useState(false);

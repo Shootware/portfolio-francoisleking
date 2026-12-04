@@ -10,15 +10,14 @@ import {
   type Transition,
 } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
-import { motionTokens, springs } from "@/lib/motion-tokens";
-import { useSafeMotion, useShouldAnimate, useMotionDuration } from "@/hooks/use-reduced-motion";
+import { motionTokens } from "@/lib/motion-tokens";
+import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 import { HeroTabs } from "./hero/HeroTabs";
 import { HeroTypewriter } from "./hero/HeroTypewriter";
 import { MemoizedHighlightLine } from "./hero/HeroSyntaxHighlight";
 import {
   TABS_CONFIG,
   type WindowTab,
-  type TabConfig,
   PHOTO_DURATION,
   CONTENT_DURATION,
   EASE_OUT_EXPO,
@@ -127,12 +126,9 @@ export function HeroSectionClient({ heroData, personalData }: HeroSectionClientP
   const [userInteracted, setUserInteracted] = useState(false);
 
   const shouldAnimate = useShouldAnimate();
-  const safeMotion = useSafeMotion(motionTokens.distance.md);
-  const motionDuration = useMotionDuration();
 
   const activeTabConfig = TABS_CONFIG.find((t) => t.id === activeTab)!;
   const activeTabIndex = TABS_CONFIG.findIndex((t) => t.id === activeTab);
-  const isPhotoTab = activeTab === "photo";
 
   useEffect(() => {
     setIsMounted(true);
@@ -152,7 +148,7 @@ export function HeroSectionClient({ heroData, personalData }: HeroSectionClientP
     }, duration);
 
     return () => clearTimeout(id);
-  }, [activeTab, isAutoCycling, userInteracted, shouldAnimate]);
+  }, [activeTab, activeTabIndex, isAutoCycling, userInteracted, shouldAnimate]);
 
   /* ── Progressive line reveal for code tabs ── */
   useEffect(() => {
@@ -180,7 +176,7 @@ export function HeroSectionClient({ heroData, personalData }: HeroSectionClientP
     }, motionTokens.duration.heroLineReveal * 1000);
 
     return () => clearInterval(id);
-  }, [activeTab, shouldAnimate]);
+  }, [activeTab, activeTabConfig.content, shouldAnimate]);
 
   /* ── Handlers ── */
   const handleTabClick = useCallback((tabId: WindowTab) => {

@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { TECH_ITEMS } from "./heroTabsConfig";
-import { motionTokens } from "@/lib/motion-tokens";
 import {
   NextJsIcon,
   PythonIcon,
@@ -20,20 +18,10 @@ const TechIconComponents: Record<string, React.FC<{ size?: number; color?: strin
 };
 
 export function HeroTechStrip() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  // Icon rotation for the marquee effect
-  useEffect(() => {
-    const id = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % TECH_ITEMS.length);
-    }, motionTokens.duration.heroIconRotate * 1000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <div className="hero-tech-strip" aria-hidden="true">
       <div className="tech-scroll-track">
-        {TECH_ITEMS.map((item, idx) => {
+        {TECH_ITEMS.map((item) => {
           const IconComponent = TechIconComponents[item.label];
           return (
             <div key={item.label} className="tech-scroll-item">
@@ -41,7 +29,7 @@ export function HeroTechStrip() {
             </div>
           );
         })}
-        {TECH_ITEMS.map((item, idx) => {
+        {TECH_ITEMS.map((item) => {
           const IconComponent = TechIconComponents[item.label];
           return (
             <div key={`${item.label}-repeat`} className="tech-scroll-item">

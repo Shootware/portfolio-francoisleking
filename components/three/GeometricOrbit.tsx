@@ -117,7 +117,7 @@ function OrbitSystem({
   useFrame((state, delta) => {
     if (!initializedRef.current && groupRef.current) {
       const group = groupRef.current;
-      orbits.forEach((orbit, index) => {
+      orbits.forEach((orbit) => {
         let geometry: THREE.BufferGeometry;
         switch (orbit.geometryType) {
           case "box":

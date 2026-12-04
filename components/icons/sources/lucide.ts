@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import * as LucideIcons from "lucide-react";
@@ -91,6 +91,7 @@ export const LUCIDE_ICON_MAP: Record<string, string> = {
   "linkedin": "Linkedin",
   "twitter": "Twitter",
   "mail": "Mail",
+  // Custom icons (handled by socialIcons.tsx)
   "map-pin": "MapPin",
 
   // People & Learning

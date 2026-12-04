@@ -1,11 +1,11 @@
-// ============================================================
+﻿// ============================================================
 // PERSONAL DATA — Infos de base du développeur
 // ============================================================
 
 export interface SocialLink {
   label: string;
   href: string;
-  icon: string; // nom de l'icône Lucide
+  icon: string; // nom de l'icône (Lucide ou custom)
 }
 
 export interface PersonalData {
@@ -41,7 +41,7 @@ export const personal: PersonalData = {
     {
       label: "TikTok",
       href: "https://www.tiktok.com/@ingabade404",
-      icon: "Video",
+      icon: "TikTok",
     },
   ],
 };

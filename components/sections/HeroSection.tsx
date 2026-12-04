@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   motion,
   AnimatePresence,
@@ -10,8 +11,8 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
 import { personal } from "@/content";
-import { motionTokens, springs } from "@/lib/motion-tokens";
-import { useSafeMotion, useShouldAnimate, useMotionDuration } from "@/hooks/use-reduced-motion";
+import { motionTokens } from "@/lib/motion-tokens";
+import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 import { HeroTabs } from "./hero/HeroTabs";
 import { HeroCanvas } from "./hero/HeroCanvas";
 import { HeroTypewriter } from "./hero/HeroTypewriter";
@@ -20,7 +21,6 @@ import { MemoizedHighlightLine } from "./hero/HeroSyntaxHighlight";
 import {
   TABS_CONFIG,
   type WindowTab,
-  type TabConfig,
   PHOTO_DURATION,
   CONTENT_DURATION,
   EASE_OUT_EXPO,
@@ -74,8 +74,6 @@ export function HeroSection() {
   const [userInteracted, setUserInteracted] = useState(false);
 
   const shouldAnimate = useShouldAnimate();
-  const safeMotion = useSafeMotion(motionTokens.distance.md);
-  const motionDuration = useMotionDuration();
 
   const activeTabConfig = TABS_CONFIG.find((t) => t.id === activeTab)!;
   const activeTabIndex = TABS_CONFIG.findIndex((t) => t.id === activeTab);
@@ -99,7 +97,7 @@ export function HeroSection() {
     }, duration);
 
     return () => clearTimeout(id);
-  }, [activeTab, isAutoCycling, userInteracted, shouldAnimate]);
+  }, [activeTab, activeTabIndex, isAutoCycling, userInteracted, shouldAnimate]);
 
   /* ── Progressive line reveal for code tabs ── */
   useEffect(() => {
@@ -127,7 +125,7 @@ export function HeroSection() {
     }, motionTokens.duration.heroLineReveal * 1000);
 
     return () => clearInterval(id);
-  }, [activeTab, shouldAnimate]);
+  }, [activeTab, activeTabConfig.content, shouldAnimate]);
 
   /* ── Handlers ── */
   const handleTabClick = useCallback((tabId: WindowTab) => {
@@ -264,11 +262,14 @@ export function HeroSection() {
                         aria-labelledby="tab-photo"
                       >
                         <div className="hero-photo-wrapper">
-                          <img
+                          <Image
                             src="/photo.png"
                             alt={`Portrait de ${personal.name}`}
                             className="hero-photo-img"
-                            draggable="false"
+                            draggable={false}
+                            width={720}
+                            height={846}
+                            priority
                           />
                         </div>
                       </motion.div>

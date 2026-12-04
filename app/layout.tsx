@@ -1,9 +1,8 @@
-// ============================================================
+﻿// ============================================================
 // ROOT LAYOUT
 // ============================================================
 
 import type { Metadata, Viewport } from "next";
-import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { cache } from "react";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { PageTransition } from "@/components/layout/PageTransition";
@@ -16,26 +15,21 @@ import "./globals.css";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://ingabadefrancois.vercel.app";
 
-const syne = Syne({
-  subsets: ["latin"],
+// Use system font stacks to avoid Google Fonts network issues during build
+const syne = {
   variable: "--font-display",
-  display: "swap",
-  preload: false,
-});
+  className: "font-display",
+};
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = {
   variable: "--font-body",
-  display: "swap",
-  preload: false,
-});
+  className: "font-sans",
+};
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = {
   variable: "--font-mono",
-  display: "swap",
-  preload: false,
-});
+  className: "font-mono",
+};
 
 const getSiteData = cache(async () => {
   const adminData = await loadAdminDataServer();
@@ -181,7 +175,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="antialiased">
+      <body suppressHydrationWarning className="antialiased font-sans">
         <SkipToContent />
         <AdminShortcut />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

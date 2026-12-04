@@ -12,7 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useTheme } from "@/hooks/useTheme";
-import { personal } from "@/content";
+
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [

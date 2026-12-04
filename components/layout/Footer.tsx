@@ -1,16 +1,37 @@
-// ============================================================
+﻿// ============================================================
 // LAYOUT — Footer (Harmonisé avec le Design System)
 // ============================================================
 
 import Link from "next/link";
-import { Globe, Mail, Video, Settings } from "lucide-react";
+import { Settings, Mail, Globe, Video } from "lucide-react";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  FacebookIcon,
+  InstagramIcon,
+  TikTokIcon,
+  DiscordIcon,
+} from "@/components/icons/sources/socialIcons";
 import { personal } from "@/content";
 
-const ICON_MAP = {
-  Github: Globe,
-  Linkedin: Mail,
+const ICON_MAP: Record<string, React.ComponentType<{ size?: number; color?: string; className?: string }>> = {
+  Github: GithubIcon,
+  GitHub: GithubIcon,
+  Linkedin: LinkedinIcon,
+  LinkedIn: LinkedinIcon,
+  Twitter: TwitterIcon,
+  X: TwitterIcon,
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  TikTok: TikTokIcon,
+  Discord: DiscordIcon,
+  // Lucide icons (still available)
+  Mail,
+  Globe,
   Video,
-} as const;
+  Settings,
+};
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -58,7 +79,7 @@ export function Footer() {
               {personal.name}
             </span>
             <span className="opacity-40 mx-1.5">|</span>
-            Fait avec ☕ à Yaoundé
+            Fait avec ♥ à Yaoundé
           </p>
 
           {/* Lien admin discret */}
@@ -78,7 +99,7 @@ export function Footer() {
         <nav aria-label="Liens sociaux">
           <ul className="flex items-center gap-3" role="list">
             {personal.socials.map(({ label, href, icon }) => {
-              const Icon = ICON_MAP[icon as keyof typeof ICON_MAP];
+              const Icon = ICON_MAP[icon];
               return (
                 <li key={label}>
                   <Link

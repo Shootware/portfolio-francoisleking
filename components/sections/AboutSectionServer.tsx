@@ -9,7 +9,8 @@ export default async function AboutSectionServer() {
   const aboutData = {
     ...DEFAULT_ABOUT,
     ...adminData.about,
-    values: adminData.about?.values ?? DEFAULT_ABOUT.values,
+    // Les cartes de valeurs sont volontairement masquées dans la section À propos.
+    values: [],
     stats: adminData.about?.stats ?? DEFAULT_ABOUT.stats,
     techStack: adminData.about?.techStack ?? DEFAULT_ABOUT.techStack,
   };

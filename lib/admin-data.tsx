@@ -155,9 +155,27 @@ async function saveToSupabase(section: keyof AdminSectionData, data: any): Promi
 
     // For profiles, update directly; for others, upsert with profile_id
     if (section === "personal") {
+      const socials = [
+        { label: "GitHub", href: data.github, icon: "Github" },
+        { label: "LinkedIn", href: data.linkedin, icon: "Linkedin" },
+        { label: "Facebook", href: data.facebook, icon: "Facebook" },
+        { label: "Instagram", href: data.instagram, icon: "Instagram" },
+        { label: "Twitter / X", href: data.twitter, icon: "Twitter" },
+        { label: "Site web", href: data.website, icon: "Globe" },
+      ].filter((social) => typeof social.href === "string" && social.href.trim().length > 0);
+
       const { error } = await supabase
         .from("profiles")
-        .update({ ...data, updated_at: new Date().toISOString() })
+        .update({
+          name: data.name,
+          tagline: data.tagline,
+          bio: data.bio,
+          email: data.email,
+          location: data.location,
+          avatar_url: data.avatar ?? data.avatar_url,
+          socials,
+          updated_at: new Date().toISOString(),
+        })
         .eq("user_id", profileId);
       if (error) throw error;
     } else {

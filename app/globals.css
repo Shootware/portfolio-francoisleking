@@ -130,24 +130,24 @@
 
 :root {
   /* Admin color palette — subtle, professional, accessible */
-  --admin-accent:        #6366f1;      /* Indigo primary */
-  --admin-accent-hover:  #4f46e5;      /* Darker indigo */
-  --admin-accent-light:  rgba(99, 102, 241, 0.1);
-  --admin-accent-focus:  rgba(99, 102, 241, 0.3);
+  --admin-accent:        #8b5cf6;      /* Violet primary */
+  --admin-accent-hover:  #7c3aed;      /* Violet hover */
+  --admin-accent-light:  rgba(139, 92, 246, 0.14);
+  --admin-accent-focus:  rgba(139, 92, 246, 0.32);
 
-  --admin-bg:            #0f0f10;      /* Near-black base */
-  --admin-sidebar-bg:    #141416;      /* Slightly lighter sidebar */
-  --admin-header-bg:     rgba(20, 20, 22, 0.9); /* Backdrop header */
-  --admin-card-bg:       #18181b;      /* Card surface */
-  --admin-card-header-bg:#1c1c1f;      /* Card header */
-  --admin-input-bg:      #1e1e22;      /* Input background */
-  --admin-hover:         #27272a;      /* Hover state */
-  --admin-border:        #2e2e32;      /* Subtle borders */
-  --admin-border-strong: #3f3f44;      /* Stronger borders */
+  --admin-bg:            #080b14;      /* Navy black base */
+  --admin-sidebar-bg:    #0d1220;      /* Sidebar surface */
+  --admin-header-bg:     rgba(13, 18, 32, 0.92);
+  --admin-card-bg:       #111827;      /* Card surface */
+  --admin-card-header-bg:#151e31;      /* Card header */
+  --admin-input-bg:      #0f172a;      /* Input background */
+  --admin-hover:         #1e293b;      /* Hover state */
+  --admin-border:        #263348;      /* Subtle borders */
+  --admin-border-strong: #3b4a67;      /* Stronger borders */
 
-  --admin-text:          #fafafa;      /* Primary text */
-  --admin-text-muted:    #a1a1aa;      /* Muted text */
-  --admin-text-dim:      #71717a;      /* Dim text */
+  --admin-text:          #f8fafc;      /* Primary text */
+  --admin-text-muted:    #94a3b8;      /* Muted text */
+  --admin-text-dim:      #64748b;      /* Dim text */
 
   --admin-success:       #22c55e;      /* Green */
   --admin-success-bg:    rgba(34, 197, 94, 0.1);
@@ -155,8 +155,8 @@
   --admin-error-bg:      rgba(239, 68, 68, 0.1);
   --admin-warning:       #f59e0b;      /* Amber */
   --admin-warning-bg:    rgba(245, 158, 11, 0.1);
-  --admin-info:          #3b82f6;      /* Blue */
-  --admin-info-bg:       rgba(59, 130, 246, 0.1);
+  --admin-info:          #22d3ee;      /* Cyan */
+  --admin-info-bg:       rgba(34, 211, 238, 0.1);
 
   /* Admin shadows & radius */
   --admin-shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.3);
@@ -183,20 +183,20 @@
 /* Light mode admin overrides */
 @media (prefers-color-scheme: light) {
   :root:not(.dark) {
-    --admin-accent:        #4f46e5;
-    --admin-accent-hover:  #4338ca;
-    --admin-accent-light:  rgba(79, 70, 229, 0.1);
-    --admin-accent-focus:  rgba(79, 70, 229, 0.3);
+    --admin-accent:        #7c3aed;
+    --admin-accent-hover:  #6d28d9;
+    --admin-accent-light:  rgba(124, 58, 237, 0.1);
+    --admin-accent-focus:  rgba(124, 58, 237, 0.25);
 
-    --admin-bg:            #fafafa;
+    --admin-bg:            #f6f7fb;
     --admin-sidebar-bg:    #ffffff;
     --admin-header-bg:     rgba(255, 255, 255, 0.9);
     --admin-card-bg:       #ffffff;
-    --admin-card-header-bg:#f5f5f5;
-    --admin-input-bg:      #ffffff;
-    --admin-hover:         #f4f4f5;
-    --admin-border:        #e4e4e7;
-    --admin-border-strong: #d4d4d8;
+    --admin-card-header-bg:#f1efff;
+    --admin-input-bg:      #fbfbff;
+    --admin-hover:         #ede9fe;
+    --admin-border:        #e3e0ef;
+    --admin-border-strong: #c4b5fd;
 
     --admin-text:          #18181b;
     --admin-text-muted:    #71717a;
@@ -219,20 +219,20 @@
 
 /* Force light admin theme */
 .light {
-  --admin-accent:        #4f46e5;
-  --admin-accent-hover:  #4338ca;
-  --admin-accent-light:  rgba(79, 70, 229, 0.1);
-  --admin-accent-focus:  rgba(79, 70, 229, 0.3);
+  --admin-accent:        #7c3aed;
+  --admin-accent-hover:  #6d28d9;
+  --admin-accent-light:  rgba(124, 58, 237, 0.1);
+  --admin-accent-focus:  rgba(124, 58, 237, 0.25);
 
-  --admin-bg:            #fafafa;
+  --admin-bg:            #f6f7fb;
   --admin-sidebar-bg:    #ffffff;
   --admin-header-bg:     rgba(255, 255, 255, 0.9);
   --admin-card-bg:       #ffffff;
-  --admin-card-header-bg:#f5f5f5;
-  --admin-input-bg:      #ffffff;
-  --admin-hover:         #f4f4f5;
-  --admin-border:        #e4e4e7;
-  --admin-border-strong: #d4d4d8;
+  --admin-card-header-bg:#f1efff;
+  --admin-input-bg:      #fbfbff;
+  --admin-hover:         #ede9fe;
+  --admin-border:        #e3e0ef;
+  --admin-border-strong: #c4b5fd;
 
   --admin-text:          #18181b;
   --admin-text-muted:    #71717a;
@@ -261,7 +261,40 @@
   min-height: 100vh;
   background: var(--admin-bg);
   color: var(--admin-text);
+  font-family: var(--font-admin), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.012em;
   transition: background-color var(--admin-transition-base), color var(--admin-transition-base);
+  background-image:
+    radial-gradient(circle at 12% 0%, var(--admin-accent-light), transparent 30rem),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.06), transparent 24rem),
+    linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.018) 100%);
+}
+
+.admin-layout svg {
+  flex-shrink: 0;
+}
+
+.admin-sidebar nav svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.admin-layout button svg,
+.admin-layout a svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.admin-layout h1 svg,
+.admin-layout h2 svg,
+.admin-layout h3 svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.admin-layout .font-mono {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0;
 }
 
 .admin-sidebar {
@@ -269,6 +302,8 @@
   flex-direction: column;
   background: var(--admin-sidebar-bg);
   border-right: 1px solid var(--admin-border);
+  box-shadow: 18px 0 50px rgba(0, 0, 0, 0.14);
+  background-image: linear-gradient(180deg, var(--admin-sidebar-bg), color-mix(in srgb, var(--admin-sidebar-bg) 88%, var(--admin-accent)));
 }
 
 .admin-header {
@@ -285,7 +320,7 @@
 .admin-card {
   background: var(--admin-card-bg);
   border: 1px solid var(--admin-border);
-  border-radius: var(--admin-radius-lg);
+  border-radius: 1.25rem;
   box-shadow: var(--admin-shadow-sm);
   overflow: hidden;
   transition: border-color var(--admin-transition-fast), box-shadow var(--admin-transition-fast);
@@ -293,6 +328,92 @@
 
 .admin-card:hover {
   border-color: var(--admin-border-strong);
+  box-shadow: var(--admin-shadow-md);
+  transform: translateY(-2px);
+}
+
+.admin-card {
+  transition:
+    transform var(--admin-transition-base),
+    border-color var(--admin-transition-fast),
+    box-shadow var(--admin-transition-base);
+}
+
+.admin-layout a,
+.admin-layout button,
+.admin-layout input,
+.admin-layout textarea,
+.admin-layout select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-layout button:not(:disabled),
+.admin-layout a {
+  transition:
+    transform var(--admin-transition-fast),
+    background-color var(--admin-transition-fast),
+    color var(--admin-transition-fast),
+    border-color var(--admin-transition-fast),
+    box-shadow var(--admin-transition-fast);
+}
+
+.admin-layout button:not(:disabled):active,
+.admin-layout a:active {
+  transform: scale(0.98);
+}
+
+.admin-sidebar a {
+  position: relative;
+  min-height: 2.75rem;
+}
+
+.admin-sidebar a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -0.25rem;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 0.2rem;
+  border-radius: 999px;
+  background: var(--admin-accent);
+  box-shadow: 0 0 16px var(--admin-accent);
+}
+
+.admin-header {
+  box-shadow: 0 1px 0 var(--admin-border), 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.admin-layout input,
+.admin-layout textarea,
+.admin-layout select {
+  min-height: 2.75rem;
+}
+
+.admin-layout input:not([type="checkbox"]):not([type="color"]),
+.admin-layout textarea,
+.admin-layout select {
+  border-radius: 0.875rem;
+  border-color: var(--admin-border);
+  background: var(--admin-input-bg);
+  box-shadow: 0 1px 2px rgba(76, 29, 149, 0.03);
+}
+
+.admin-layout input:not([type="checkbox"]):not([type="color"]):focus,
+.admin-layout textarea:focus,
+.admin-layout select:focus {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 4px var(--admin-accent-focus), 0 8px 20px rgba(124, 58, 237, 0.08);
+}
+
+.admin-control-button {
+  min-height: 2.75rem;
+  letter-spacing: -0.01em;
+}
+
+.admin-layout .admin-btn {
+  border-radius: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(76, 29, 149, 0.06);
 }
 
 .admin-card-header {

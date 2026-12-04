@@ -34,6 +34,7 @@ import {
 } from "@/components/admin/AdminIcons";
 import { useAdminData } from "@/lib/admin-data";
 import { AdminFieldArray } from "@/components/admin/AdminFieldArray";
+import { UPDATED_DEFAULT_SKILLS } from "@/content/skills-defaults";
 
 /* ============================================================
    SECTION CONFIGURATION
@@ -73,6 +74,8 @@ const SECTIONS: Record<string, {
       // Social tab
       { key: "github", label: "GitHub", type: "url", tab: "social", placeholder: "https://github.com/username" },
       { key: "linkedin", label: "LinkedIn", type: "url", tab: "social", placeholder: "https://linkedin.com/in/username" },
+      { key: "facebook", label: "Facebook", type: "url", tab: "social", placeholder: "https://facebook.com/username" },
+      { key: "instagram", label: "Instagram", type: "url", tab: "social", placeholder: "https://instagram.com/username" },
       { key: "twitter", label: "Twitter / X", type: "url", tab: "social", placeholder: "https://x.com/username" },
       { key: "website", label: "Site web", type: "url", tab: "social", placeholder: "https://example.com" },
       { key: "resumeUrl", label: "URL du CV", type: "url", tab: "social", placeholder: "https://example.com/cv.pdf" },
@@ -422,15 +425,15 @@ const SECTIONS: Record<string, {
     ],
     fields: [
       {
-        key: "technicalSkills",
+        key: "items",
         label: "Compétences techniques",
         type: "array",
         tab: "technical",
         description: "Votre stack technique avec niveau d'expertise",
         fields: [
           { key: "name", label: "Nom", type: "text", required: true, placeholder: "TypeScript" },
-          { key: "category", label: "Catégorie", type: "select", options: ["Frontend", "Backend", "Database", "DevOps", "Cloud", "IA/ML", "Testing", "Architecture", "Desktop/Mobile", "Marketing", "Video", "Maintenance", "Security", "Systems"], required: true },
-          { key: "level", label: "Niveau (1-5)", type: "number", min: 1, max: 5, step: 1, required: true },
+          { key: "category", label: "Catégorie", type: "select", options: ["web", "mobile", "ai", "design", "video", "backend", "office", "tools", "maintenance"], required: true },
+          { key: "level", label: "Niveau (0-5)", type: "number", min: 0, max: 5, step: 0.5, required: true },
           { key: "icon", label: "Icône (nom Lucide)", type: "select", options: ["Monitor", "Server", "Cpu", "Smartphone", "Megaphone", "Video", "Wrench", "Shield", "HardDrive", "Code", "Palette", "Move", "GitBranch", "Database", "Eye", "Box", "Terminal", "BookOpen", "Search", "FileText", "Share2", "Mail", "BarChart", "TrendingUp", "PenTool", "Key", "Activity", "Package", "Globe", "ShieldCheck", "FileCheck", "Music"] },
           { key: "description", label: "Description", type: "textarea", rows: 2 },
           { key: "years", label: "Années d'expérience", type: "number", min: 0, max: 30, step: 1 },
@@ -467,7 +470,8 @@ const SECTIONS: Record<string, {
       },
     ],
     initialData: {
-      technicalSkills: [
+      items: UPDATED_DEFAULT_SKILLS.items,
+      /*
         { name: "TypeScript", category: "Frontend", level: 90, icon: "Code", description: "Expert en TypeScript moderne, types avancés", years: 4 },
         { name: "React / Next.js", category: "Frontend", level: 95, icon: "Layout", description: "App Router, Server Components, RSC", years: 3 },
         { name: "Python", category: "Backend", level: 85, icon: "Terminal", description: "FastAPI, Django, Data Science, IA", years: 5 },
@@ -475,6 +479,7 @@ const SECTIONS: Record<string, {
         { name: "Docker / Kubernetes", category: "DevOps", level: 85, icon: "Server", description: "Containerisation, orchestration, CI/CD", years: 3 },
         { name: "AWS / Cloud", category: "DevOps", level: 75, icon: "Cloud", description: "EC2, S3, Lambda, RDS, CloudFormation", years: 2 },
       ],
+      */
       softSkills: [
         { name: "Résolution de problèmes", description: "Approche analytique et créative", level: 90 },
         { name: "Communication technique", description: "Vulgarisation et documentation", level: 85 },

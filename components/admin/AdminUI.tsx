@@ -114,20 +114,25 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
 
       {/* Sidebar */}
       <aside
-        className={`admin-sidebar fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[var(--admin-sidebar-bg)] border-r border-[var(--admin-border)] transform transition-transform duration-300 ease-out lg:translate-x-0 ${
+        className={`admin-sidebar fixed lg:static inset-y-0 left-0 z-50 w-72 bg-[var(--admin-sidebar-bg)] border-r border-[var(--admin-border)] transform transition-transform duration-300 ease-out lg:translate-x-0 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-label="Navigation principale"
       >
         <div className="flex flex-col h-full">
           {/* Sidebar header */}
-          <div className="flex items-center justify-between h-16 px-4 border-b border-[var(--admin-border)]">
-            <Link href="/admin" className="flex items-center gap-2 font-semibold text-[var(--admin-text)]">
-              <DashboardIcon size={24} color="var(--admin-accent)" />
-              <span className="hidden sm:block">Admin</span>
+          <div className="px-5 py-6 border-b border-[var(--admin-border)]">
+            <Link href="/admin" className="flex items-center gap-3 font-semibold text-[var(--admin-text)]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--admin-accent)] text-white shadow-lg shadow-indigo-500/25">
+                <DashboardIcon size={23} />
+              </span>
+              <span>
+                <span className="block text-base tracking-tight">Portfolio Admin</span>
+                <span className="mt-0.5 block text-[11px] font-normal uppercase tracking-[0.18em] text-[var(--admin-text-dim)]">Control center</span>
+              </span>
             </Link>
             <button
-              className="lg:hidden p-2 rounded-lg hover:bg-[var(--admin-hover)] text-[var(--admin-text-muted)]"
+              className="absolute right-3 top-4 rounded-xl p-2 text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)] lg:hidden"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Fermer le menu"
             >
@@ -136,7 +141,7 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Sections d'administration">
+          <nav className="flex-1 overflow-y-auto px-4 py-6 space-y-2" aria-label="Sections d'administration">
             {ADMIN_NAV.map((item) => {
               const isActive = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href + "/"));
               return (
@@ -156,10 +161,10 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
       </aside>
 
       {/* Main content */}
-      <main className="lg:ml-64 min-h-screen">
+      <main className="lg:ml-72 min-h-screen">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[var(--admin-header-bg)] border-b border-[var(--admin-border)] backdrop-blur-sm">
-          <div className="flex items-center justify-between h-full px-4 sm:px-6 lg:px-8">
+        <header className="admin-header sticky top-0 z-30 h-20">
+          <div className="flex items-center justify-between h-full px-5 sm:px-8 lg:px-10">
             <div className="flex items-center gap-4">
               <button
                 className="lg:hidden p-2 rounded-lg hover:bg-[var(--admin-hover)] text-[var(--admin-text-muted)]"
@@ -168,7 +173,11 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
               >
                 <DashboardIcon size={24} />
               </button>
-              <div>
+              <div className="min-w-0">
+                <div className="mb-1 hidden items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--admin-accent)] sm:flex">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--admin-success)] shadow-[0_0_10px_var(--admin-success)]" />
+                  Control center
+                </div>
                 <h1 className="text-lg font-semibold text-[var(--admin-text)]">{title}</h1>
                 {description && <p className="text-sm text-[var(--admin-text-muted)]">{description}</p>}
               </div>
@@ -179,7 +188,7 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-[var(--admin-text-muted)] hover:text-[var(--admin-accent)] transition-colors"
+                className="flex items-center gap-2 rounded-xl border border-[var(--admin-border)] bg-[var(--admin-card-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--admin-text-muted)] shadow-sm hover:-translate-y-0.5 hover:border-[var(--admin-accent)]/50 hover:text-[var(--admin-accent)]"
                 title="Voir le site"
               >
                 <EyeIcon size={18} />
@@ -190,8 +199,10 @@ export function AdminLayout({ children, title, description, actions }: AdminLayo
         </header>
 
         {/* Page content */}
-        <div className="p-4 sm:p-6 lg:p-8">
-          {children}
+        <div className="px-5 py-8 sm:px-8 lg:px-10">
+          <div className="mx-auto w-full max-w-7xl">
+            {children}
+          </div>
         </div>
       </main>
     </div>
@@ -277,15 +288,19 @@ function AdminNavItem({ item, isActive, pathname }: AdminNavItemProps) {
   return (
     <Link
       href={item.href}
-      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 ${
+      className={`group flex items-center gap-3 rounded-2xl px-3 py-3.5 transition-all duration-200 ${
         isActive
-          ? "bg-[var(--admin-accent)]/10 text-[var(--admin-accent)]"
-          : "text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text)]"
+          ? "bg-[var(--admin-accent)] text-white shadow-lg shadow-indigo-500/20"
+          : "text-[var(--admin-text-muted)] hover:-translate-y-0.5 hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text)]"
       }`}
       aria-current={isActive ? "page" : undefined}
     >
-      <Icon size={20} className="flex-shrink-0" />
-      <span className="font-medium">{item.label}</span>
+      <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${
+        isActive ? "bg-white/15" : "bg-[var(--admin-card-header-bg)] group-hover:bg-[var(--admin-accent-light)]"
+      }`}>
+        <Icon size={18} />
+      </span>
+      <span className="font-medium tracking-tight">{item.label}</span>
       {item.badge && (
         <span className="ml-auto text-xs px-2 py-0.5 rounded-full bg-[var(--admin-accent)] text-white">
           {item.badge}
@@ -518,12 +533,12 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const baseStyles = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseStyles = "admin-control-button inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variantStyles = {
-    primary: "bg-[var(--admin-accent)] text-white hover:bg-[var(--admin-accent)]/90 focus:ring-[var(--admin-accent)]",
-    secondary: "bg-[var(--admin-secondary)] text-[var(--admin-text)] hover:bg-[var(--admin-secondary)]/80 focus:ring-[var(--admin-secondary)]",
-    outline: "border border-[var(--admin-border)] bg-transparent hover:bg-[var(--admin-hover)] focus:ring-[var(--admin-accent)]",
+    primary: "bg-[var(--admin-accent)] text-white shadow-md shadow-violet-500/20 hover:-translate-y-0.5 hover:bg-[var(--admin-accent-hover)] focus:ring-[var(--admin-accent)]",
+    secondary: "border border-[var(--admin-border)] bg-[var(--admin-card-header-bg)] text-[var(--admin-text)] hover:-translate-y-0.5 hover:border-[var(--admin-accent)]/40 hover:bg-[var(--admin-hover)] focus:ring-[var(--admin-accent)]",
+    outline: "border border-[var(--admin-border)] bg-white hover:-translate-y-0.5 hover:bg-[var(--admin-hover)] focus:ring-[var(--admin-accent)]",
     ghost: "bg-transparent hover:bg-[var(--admin-hover)] focus:ring-[var(--admin-accent)]",
     danger: "bg-[var(--admin-error)] text-white hover:bg-[var(--admin-error)]/90 focus:ring-[var(--admin-error)]",
   };

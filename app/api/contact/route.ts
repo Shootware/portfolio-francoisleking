@@ -1,5 +1,5 @@
-﻿// ============================================================
-// API ROUTE â€” /api/contact
+// ============================================================
+// API ROUTE — /api/contact
 // Next.js 15 Route Handler (App Router).
 // Valide avec Zod, envoie avec Resend (ou fallback console).
 // Variables d'env requises : RESEND_API_KEY, CONTACT_EMAIL_TO
@@ -10,7 +10,7 @@ import { contactSchema } from "@/lib/validation";
 import { ZodError } from "zod";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// ---- Types de rÃ©ponse API ----
+// ---- Types de réponse API ----
 type ApiSuccess = { success: true; message: string };
 type ApiError   = { success: false; error: string; details?: unknown };
 
@@ -28,7 +28,7 @@ function escapeHtml(value: string): string {
   });
 }
 
-// ---- Rate limiting simple (en mÃ©moire, remplace par Upstash Redis en prod) ----
+// ---- Rate limiting simple (en mémoire, remplace par Upstash Redis en prod) ----
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 let rateLimitClient: SupabaseClient | null | undefined;
 
@@ -56,7 +56,7 @@ function getRateLimitClient(): SupabaseClient | null {
 function isRateLimitedInMemory(ip: string): boolean {
   const now     = Date.now();
   const window  = 60 * 1000; // 1 minute
-  const maxReqs = 3;          // max 3 requÃªtes / minute / IP
+  const maxReqs = 3;          // max 3 requêtes / minute / IP
 
   const entry = rateLimitMap.get(ip);
 
@@ -99,7 +99,7 @@ export async function POST(
     const contentLength = Number(req.headers.get("content-length") ?? 0);
     if (contentLength > 64 * 1024) {
       return NextResponse.json(
-        { success: false, error: "RequÃªte trop volumineuse." },
+        { success: false, error: "Requête trop volumineuse." },
         { status: 413 }
       );
     }
@@ -112,7 +112,7 @@ export async function POST(
 
     if (await isRateLimited(ip)) {
       return NextResponse.json(
-        { success: false, error: "Trop de requÃªtes. RÃ©essaie dans une minute." },
+        { success: false, error: "Trop de requêtes. Réessaie dans une minute." },
         { status: 429 }
       );
     }
@@ -121,7 +121,7 @@ export async function POST(
     const rawBody = await req.text();
     if (rawBody.length > 64 * 1024) {
       return NextResponse.json(
-        { success: false, error: "RequÃªte trop volumineuse." },
+        { success: false, error: "Requête trop volumineuse." },
         { status: 413 }
       );
     }
@@ -143,15 +143,15 @@ export async function POST(
         );
       }
 
-      // âš ï¸ Mode dev : log en console si pas de clÃ© Resend
-      console.log("ðŸ“§ [CONTACT FORM] â€” Mode dev (pas de RESEND_API_KEY)");
+      // ⚠️ Mode dev : log en console si pas de clé Resend
+      console.log("📧 [CONTACT FORM] — Mode dev (pas de RESEND_API_KEY)");
       console.log("From   :", data.email);
       console.log("Name   :", data.name);
       console.log("Subject:", data.subject);
       console.log("Message:", data.message);
 
       return NextResponse.json(
-        { success: true, message: "Message reÃ§u (mode dev â€” non envoyÃ©)" },
+        { success: true, message: "Message reçu (mode dev — non envoyé)" },
         { status: 200 }
       );
     }
@@ -174,11 +174,11 @@ export async function POST(
         replyTo: data.email,
         subject: `[lekingfrancois] ${data.subject}`,
         html: `
-          <div style="font-family: Inter, system-ui, sans-serif; background: #f8fafc; padding: 24px; color: #0f172a;">
+          <div style="font-family: 'DM Sans', system-ui, sans-serif; background: #f8fafc; padding: 24px; color: #0f172a;">
             <div style="max-width: 680px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden;">
               <div style="background: linear-gradient(135deg, #8b5cf6, #2563eb); color: #ffffff; padding: 26px 28px;">
                 <h1 style="margin: 0; font-size: 1.4rem; letter-spacing: -0.02em;">Nouveau message portfolio</h1>
-                <p style="margin: 10px 0 0; font-size: 0.95rem; opacity: 0.84;">Formulaire de contact reÃ§u depuis ton site web.</p>
+                <p style="margin: 10px 0 0; font-size: 0.95rem; opacity: 0.84;">Formulaire de contact reçu depuis ton site web.</p>
               </div>
               <div style="padding: 26px 28px; line-height: 1.7; color: #334155;">
                 <p style="margin: 0 0 14px; font-size: 0.95rem; color: #475569;"><strong>Nom :</strong> ${safeName}</p>
@@ -192,7 +192,7 @@ export async function POST(
                 </div>
               </div>
               <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 18px 28px; color: #64748b; font-size: 0.9rem;">
-                ReÃ§u via le formulaire de contact du portfolio.
+                Reçu via le formulaire de contact du portfolio.
               </div>
             </div>
           </div>
@@ -204,34 +204,34 @@ export async function POST(
     if (!resendResponse.ok) {
       const errorBody = await resendResponse.json();
       console.error("Resend error:", errorBody);
-      throw new Error("Ã‰chec de l'envoi via Resend");
+      throw new Error("Échec de l'envoi via Resend");
     }
 
     return NextResponse.json(
-      { success: true, message: "Message envoyÃ© avec succÃ¨s !" },
+      { success: true, message: "Message envoyé avec succès !" },
       { status: 200 }
     );
   } catch (err) {
     // Erreurs de validation Zod
     if (err instanceof ZodError) {
       return NextResponse.json(
-        { success: false, error: "DonnÃ©es invalides", details: err.flatten() },
+        { success: false, error: "Données invalides", details: err.flatten() },
         { status: 422 }
       );
     }
 
     console.error("Contact API error:", err);
     return NextResponse.json(
-      { success: false, error: "Erreur serveur. RÃ©essaie plus tard." },
+      { success: false, error: "Erreur serveur. Réessaie plus tard." },
       { status: 500 }
     );
   }
 }
 
-// ---- MÃ©thodes non autorisÃ©es ----
+// ---- Méthodes non autorisées ----
 export function GET() {
   return NextResponse.json(
-    { success: false, error: "MÃ©thode non autorisÃ©e" },
+    { success: false, error: "Méthode non autorisée" },
     { status: 405 }
   );
 }

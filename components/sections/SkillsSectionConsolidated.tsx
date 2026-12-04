@@ -12,29 +12,9 @@ import {
   Wrench,
   Shield,
   HardDrive,
-  Code,
   Palette,
-  Move,
-  GitBranch,
-  Database,
-  Eye,
-  Box,
   Terminal,
-  BookOpen,
-  Search,
   FileText,
-  Share2,
-  Mail,
-  BarChart,
-  TrendingUp,
-  PenTool,
-  Key,
-  Activity,
-  Package,
-  Globe,
-  ShieldCheck,
-  FileCheck,
-  Music,
 } from "lucide-react";
 import { motionTokens, springs } from "@/lib/motion-tokens";
 import { useShouldAnimate } from "@/hooks/use-reduced-motion";
@@ -77,6 +57,62 @@ const CATEGORY_CONFIG: Record<
     terminalCmd?: string;
   }
 > = {
+  web: {
+    title: "Développement Web",
+    description: "Interfaces modernes, applications web et intégration fullstack.",
+    icon: Monitor,
+    color: "#818cf8",
+    accentBg: "rgba(99, 102, 241, 0.05)",
+    terminalCmd: "npm run dev -- --host",
+  },
+  mobile: {
+    title: "Développement Mobile",
+    description: "Applications mobiles Flutter, Dart et services Firebase.",
+    icon: Smartphone,
+    color: "#38bdf8",
+    accentBg: "rgba(56, 189, 248, 0.05)",
+    terminalCmd: "flutter run --release",
+  },
+  ai: {
+    title: "Intelligence artificielle & Vibe Coding",
+    description: "IA générative, agents, automatisation et développement augmenté.",
+    icon: Cpu,
+    color: "#c084fc",
+    accentBg: "rgba(192, 132, 252, 0.05)",
+    terminalCmd: "codex --task=build --mode=assisted",
+  },
+  design: {
+    title: "Graphisme & Design",
+    description: "Design graphique, interfaces, expérience utilisateur et identité visuelle.",
+    icon: Palette,
+    color: "#f472b6",
+    accentBg: "rgba(244, 114, 182, 0.05)",
+    terminalCmd: "design --system=visual --status=ready",
+  },
+  video: {
+    title: "Montage vidéo & Motion Design",
+    description: "Montage, animation graphique, motion design et contenus numériques.",
+    icon: Video,
+    color: "#fb923c",
+    accentBg: "rgba(251, 146, 60, 0.05)",
+    terminalCmd: "ffmpeg -i input.mp4 output.mp4",
+  },
+  office: {
+    title: "Bureautique",
+    description: "Production documentaire, tableurs, présentations et gestion de données.",
+    icon: FileText,
+    color: "#34d399",
+    accentBg: "rgba(52, 211, 153, 0.05)",
+    terminalCmd: "office --workflow=productive",
+  },
+  tools: {
+    title: "Outils & Environnement",
+    description: "Outils de développement, déploiement, CLI et environnements de travail.",
+    icon: Terminal,
+    color: "#facc15",
+    accentBg: "rgba(250, 204, 21, 0.05)",
+    terminalCmd: "toolbox --check --status=ready",
+  },
   frontend: {
     title: "Ingénierie Frontend",
     description: "Interfaces utilisateur réactives, pixel-perfect et cinétiques.",
@@ -242,7 +278,7 @@ export function SkillsSectionConsolidated({ skillsData }: SkillsSectionConsolida
       {/* UI/UX Design System Background */}
       <SkillsBackground />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
         {/* Header */}
         <motion.div
           initial={shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
@@ -330,7 +366,7 @@ export function SkillsSectionConsolidated({ skillsData }: SkillsSectionConsolida
                     <div className="flex flex-wrap gap-1.5 mb-4 max-h-16 overflow-hidden">
                       {skills.slice(0, 4).map((skill) => (
                         <span
-                          key={skill.id}
+                  key={`${skill.id || skill.name}-${index}`}
                           className="text-[10px] font-mono px-2 py-1 rounded bg-[var(--hero-bg)] text-[var(--hero-text-main)] opacity-70 border border-[var(--window-border)] transition-all duration-200 group-hover:opacity-100"
                         >
                           {skill.name}
@@ -437,7 +473,7 @@ export function SkillsSectionConsolidated({ skillsData }: SkillsSectionConsolida
             </div>
 
             {/* Skills Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {activeSkills
                 .sort((a, b) => a.orderIndex - b.orderIndex)
                 .map((skill, index) => (
@@ -446,7 +482,7 @@ export function SkillsSectionConsolidated({ skillsData }: SkillsSectionConsolida
                     initial={shouldAnimate ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ ...springs.gentle, delay: index * 0.03 }}
-                    className="group/item p-4 rounded-lg border border-[var(--window-border)] hover:border-[var(--hero-text-muted)]/30 transition-colors"
+                    className="group/item min-h-36 p-6 rounded-2xl border border-[var(--window-border)] hover:border-[var(--hero-text-muted)]/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                   >
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-xs font-medium text-skill-name opacity-90">{skill.name}</span>

@@ -379,7 +379,7 @@ export const DEFAULT_SETTINGS = {
     defaultTitle: "François Abade — Fullstack Developer",
     titleTemplate: "%s | François Abade",
     description: "Fullstack developer crafting elegant solutions with React, Next.js, Python, and Django.",
-    ogImage: "/photo.png",
+    ogImage: "/og-image.png",
     twitterHandle: "@francoisleking",
   },
   analytics: {

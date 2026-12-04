@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Binary, Briefcase, GraduationCap, Server } from "lucide-react";
 import { personal } from "@/content";
-import { motionTokens, springs } from "@/lib/motion-tokens";
-import { useSafeMotion, useShouldAnimate } from "@/hooks/use-reduced-motion";
+import { springs } from "@/lib/motion-tokens";
+import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 import {
   CleanCodeIcon,
   LocalProductsIcon,
@@ -142,11 +142,6 @@ const fadeUp: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
-const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 200, damping: 20 } },
-};
-
 /* ============================================================
    COMPONENT
    ============================================================ */
@@ -157,7 +152,6 @@ export function AboutSection() {
   const [visibleRoadmap, setVisibleRoadmap] = useState<Set<number>>(new Set());
 
   const shouldAnimate = useShouldAnimate();
-  const safeMotion = useSafeMotion(motionTokens.distance.md);
 
   useEffect(() => { setIsMounted(true); }, []);
   if (!isMounted) return null;

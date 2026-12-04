@@ -54,9 +54,7 @@ function FormField({
       <label className="text-xs font-mono font-bold tracking-wider uppercase text-[var(--hero-text-main)] opacity-80 flex items-center gap-1">
         {label}
         {required && (
-          <span aria-hidden="true" className="text-red-500 font-sans">
-            *
-          </span>
+          <span aria-hidden="true" className="text-red-500 font-sans">*</span>
         )}
       </label>
       <div className="relative">{children}</div>
@@ -84,6 +82,147 @@ const inputClass = cn(
   "text-[var(--hero-text-main)] placeholder:text-[var(--hero-text-muted)] placeholder:opacity-60",
   "focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
 );
+
+/* ============================================================
+   AVAILABILITY STATUS CARD — With animated text stroke effect
+   ============================================================ */
+function AvailabilityCard({
+  status,
+  message,
+  responseTime,
+}: {
+  status: "available" | "busy" | "unavailable";
+  message: string;
+  responseTime?: string;
+}) {
+  const tones = {
+    available: {
+      label: "Pipeline Ouvert",
+      color: "#10b981",
+      bg: "rgba(16, 185, 129, 0.08)",
+      border: "rgba(16, 185, 129, 0.2)",
+      glow: "rgba(16, 185, 129, 0.15)",
+    },
+    busy: {
+      label: "Pipeline Occupé",
+      color: "#f59e0b",
+      bg: "rgba(245, 158, 11, 0.08)",
+      border: "rgba(245, 158, 11, 0.2)",
+      glow: "rgba(245, 158, 11, 0.15)",
+    },
+    unavailable: {
+      label: "Pipeline Fermé",
+      color: "#ef4444",
+      bg: "rgba(239, 68, 68, 0.08)",
+      border: "rgba(239, 68, 68, 0.2)",
+      glow: "rgba(239, 68, 68, 0.15)",
+    },
+  };
+
+  const tone = tones[status];
+
+  return (
+    <motion.div
+      className="relative overflow-hidden rounded-2xl p-5 bg-[var(--window-bg)] border"
+      style={{
+        borderColor: tone.border,
+        boxShadow: `0 18px 50px ${tone.glow}, inset 0 1px 0 ${tone.border}`,
+      }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {/* Animated gradient border line */}
+      <motion.div
+        className="absolute top-0 left-0 bottom-0 w-[3px]"
+        style={{ background: `linear-gradient(180deg, ${tone.color}00, ${tone.color}, ${tone.color}00)` }}
+        initial={{ scaleY: 0, opacity: 0 }}
+        animate={{ scaleY: 1, opacity: 1 }}
+        transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      />
+
+      {/* Subtle animated background shimmer */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${tone.color}10, transparent)`,
+        }}
+        initial={{ x: "-100%" }}
+        animate={{ x: "100%" }}
+        transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: 1 }}
+      />
+
+      <div className="relative flex flex-col gap-3 pl-1 z-10">
+        {/* Status badge with animated pulse dot */}
+        <div className="flex items-center gap-2.5">
+          <span className="relative flex h-2 w-2 flex-shrink-0">
+            <motion.span
+              className="absolute inset-0 rounded-full"
+              style={{ backgroundColor: tone.color }}
+              animate={{ scale: [1, 1.4, 1], opacity: [0.5, 0, 0.5] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.span
+              className="relative inline-flex rounded-full h-2 w-2"
+              style={{ backgroundColor: tone.color }}
+              animate={{ boxShadow: [`0 0 0 ${tone.color}`, `0 0 12px ${tone.color}`] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
+          
+          {/* Status label with text-stroke effect */}
+          <motion.h4
+            className="text-xs font-mono font-bold tracking-widest uppercase"
+            style={{
+              color: tone.color,
+              // Text stroke/outline effect using paint-order and webkit
+              WebkitTextStroke: "0.5px currentColor",
+              paintOrder: "stroke fill",
+              textShadow: `0 0 8px ${tone.color}60, 0 0 16px ${tone.color}30`,
+            }}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3, duration: 0.4 }}
+          >
+            {tone.label}
+          </motion.h4>
+        </div>
+
+        {/* Message with subtle outline effect */}
+        <motion.p
+          className="text-xs text-[var(--hero-text-muted)] leading-relaxed"
+          style={{
+            WebkitTextStroke: "0.3px var(--hero-text-muted)",
+            paintOrder: "stroke fill",
+          }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.4 }}
+        >
+          {message}
+        </motion.p>
+
+        {/* Response time */}
+        {responseTime && (
+          <motion.p
+            className="text-[10px] font-mono"
+            style={{
+              color: tone.color,
+              WebkitTextStroke: "0.4px currentColor",
+              paintOrder: "stroke fill",
+            }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5, duration: 0.3 }}
+          >
+            ? Temps de réponse : {responseTime}
+          </motion.p>
+        )}
+      </div>
+    </motion.div>
+  );
+}
 
 export function ContactSection() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
@@ -136,6 +275,12 @@ export function ContactSection() {
     ? adminData.formFields
     : defaultFields;
 
+  const availabilityStatus = adminData?.availabilityStatus || (personal.availableForWork ? "available" : "unavailable");
+  const availabilityMessage = adminData?.availabilityMessage || (personal.availableForWork 
+    ? "Disponible pour des missions techniques ou architectures complexes en freelance." 
+    : "Actuellement non disponible pour de nouveaux projets."
+  );
+
   // Type-safe error accessor
   const getError = (name: string) => errors[name as keyof typeof errors]?.message;
 
@@ -169,32 +314,52 @@ export function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="skills-section-unified py-24 sm:py-32"
+      className="skills-section-unified py-24 sm:py-32 relative overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+      {/* Subtle background glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+        style={{
+          background: `
+            radial-gradient(ellipse 50% 40% at 50% 0%, var(--color-accent-dim) 0%, transparent 60%),
+            radial-gradient(ellipse 30% 50% at 100% 100%, var(--color-accent-dim) 0%, transparent 50%)
+          `,
+          opacity: 0.08,
+        }}
+      />
 
-        {/* En-tête de section */}
-        <div className="mb-16">
+      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">
+
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-16"
+        >
           <span className="font-mono text-[10px] tracking-widest uppercase opacity-40 block mb-2">
             // Prêt pour le build ?
           </span>
-          <h2 className="skills-main-title text-4xl sm:text-5xl font-normal tracking-wide italic">
+          <h2 className="skills-main-title text-4xl sm:text-5xl lg:text-6xl font-normal tracking-wide italic">
             {adminData?.formTitle || "Travaillons ensemble"}
           </h2>
           <p className="skills-subtitle mt-4 text-sm sm:text-base opacity-65 leading-relaxed max-w-xl">
             {adminData?.formDescription || "Un projet complexe à exécuter ou une infrastructure à consolider ? Écris-moi, je réponds sous 24h."}
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-8 items-start">
-
-          {/* Bloc d'informations de gauche */}
-          <aside
-            className="lg:col-span-2 flex flex-col gap-4"
-            aria-label="Informations de contact de l'ingénieur"
+          {/* Left info panel */}
+          <motion.aside
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            className="lg:col-span-2 flex flex-col gap-5"
+            aria-label="Informations de contact"
           >
-            {/* Carte Coordonnées Principales */}
-            <div className="about-value-card rounded-2xl p-6 bg-[var(--window-bg)] border border-[var(--window-border)]">
+            {/* Contact card */}
+            <div className="rounded-2xl p-6 bg-[var(--window-bg)] border border-[var(--window-border)]">
               <h3 className="text-[10px] font-mono tracking-widest uppercase opacity-40 mb-4">
                 Canal direct
               </h3>
@@ -241,7 +406,11 @@ export function ContactSection() {
                             <Icon size={12} className="text-[var(--hero-text-main)]" aria-hidden="true" />
                           </div>
                           <span className="truncate">{link.label}</span>
-                          {link.primary && <span className="text-[9px] font-mono bg-[var(--hero-text-main)] text-[var(--hero-bg)] px-1.5 rounded">Principal</span>}
+                          {link.primary && (
+                            <span className="text-[9px] font-mono bg-[var(--hero-text-main)] text-[var(--hero-bg)] px-1.5 rounded">
+                              Principal
+                            </span>
+                          )}
                         </a>
                       );
                     })}
@@ -250,31 +419,21 @@ export function ContactSection() {
               )}
             </div>
 
-            {/* Carte de Disponibilité */}
-            <div className="about-value-card rounded-2xl p-5 bg-[var(--window-bg)] border border-[var(--window-border)] relative overflow-hidden">
-              <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-[#1D9E75]" />
-              <div className="flex items-center gap-2.5 mb-1.5 pl-1">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1D9E75] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1D9E75]"></span>
-                </span>
-                <p className="text-xs font-mono font-bold tracking-wide uppercase text-[#1D9E75]">
-                  {adminData?.availabilityStatus === "busy" ? "Pipeline Occupé" : adminData?.availabilityStatus === "unavailable" ? "Pipeline Fermé" : "Pipeline Ouvert"}
-                </p>
-              </div>
-              <p className="text-xs text-[var(--hero-text-muted)] leading-relaxed pl-1">
-                {adminData?.availabilityMessage || (personal.availableForWork ? "Disponible pour des missions techniques ou architectures complexes en freelance." : "Actuellement non disponible pour de nouveaux projets.")}
-              </p>
-              {adminData?.responseTime && (
-                <p className="text-[10px] font-mono text-[var(--hero-text-muted)] mt-2 pl-1">
-                  Temps de réponse : {adminData.responseTime}
-                </p>
-              )}
-            </div>
-          </aside>
+            {/* Availability Card — NEW with text stroke effects */}
+            <AvailabilityCard
+              status={availabilityStatus}
+              message={availabilityMessage}
+              responseTime={adminData?.responseTime}
+            />
+          </motion.aside>
 
-          {/* Formulaire interactif / Zone de droite */}
-          <div className="lg:col-span-3">
+          {/* Form panel */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+            className="lg:col-span-3"
+          >
             <AnimatePresence mode="wait">
               {status === "success" ? (
                 <motion.div
@@ -283,7 +442,7 @@ export function ContactSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="about-value-card rounded-2xl p-8 text-center flex flex-col items-center justify-center gap-4 border border-[var(--window-border)] bg-[var(--window-bg)] min-h-[400px]"
+                  className="rounded-2xl p-8 text-center flex flex-col items-center justify-center gap-4 border border-[var(--window-border)] bg-[var(--window-bg)] min-h-[400px]"
                   role="alert"
                   aria-live="polite"
                 >
@@ -309,7 +468,7 @@ export function ContactSection() {
                   key="form"
                   onSubmit={handleSubmit(onSubmit)}
                   noValidate
-                  className="about-value-card rounded-2xl p-6 sm:p-8 flex flex-col gap-5 border border-[var(--window-border)] bg-[var(--window-bg)]"
+                  className="rounded-2xl p-6 sm:p-8 flex flex-col gap-5 border border-[var(--window-border)] bg-[var(--window-bg)]"
                   aria-label="Formulaire d'envoi réseau"
                 >
                   <div className="grid sm:grid-cols-2 gap-5">
@@ -388,11 +547,20 @@ export function ContactSection() {
                 </motion.form>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Ligne de coupure basse décorative */}
-        <div className="skills-footer-line mt-20 h-px w-full opacity-20" />
+        {/* Bottom decorative line */}
+        <motion.div
+          initial={{ opacity: 0, scaleX: 0 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ delay: 0.8, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-20 h-px w-full opacity-20"
+          style={{
+            background: "linear-gradient(90deg, transparent, var(--window-border), transparent)",
+          }}
+          aria-hidden="true"
+        />
       </div>
     </section>
   );

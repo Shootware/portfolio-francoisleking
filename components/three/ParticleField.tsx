@@ -4,7 +4,6 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useTheme } from "next-themes";
 import * as THREE from "three";
-import { motionTokens, springs } from "@/lib/motion-tokens";
 import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 
 interface ParticleFieldProps {

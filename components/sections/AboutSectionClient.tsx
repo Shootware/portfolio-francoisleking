@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Binary, Briefcase, GraduationCap, Server } from "lucide-react";
-import { motionTokens, springs } from "@/lib/motion-tokens";
-import { useSafeMotion, useShouldAnimate } from "@/hooks/use-reduced-motion";
+import { springs } from "@/lib/motion-tokens";
+import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 import {
   CleanCodeIcon,
   LocalProductsIcon,
@@ -129,11 +129,6 @@ const fadeUp: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
-const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 200, damping: 20 } },
-};
-
 /* ============================================================
    COMPONENT
    ============================================================ */
@@ -144,7 +139,6 @@ export function AboutSectionClient({ aboutData, personalData }: AboutSectionClie
   const [visibleRoadmap, setVisibleRoadmap] = useState<Set<number>>(new Set());
 
   const shouldAnimate = useShouldAnimate();
-  const safeMotion = useSafeMotion(motionTokens.distance.md);
 
   useEffect(() => { setIsMounted(true); }, []);
   if (!isMounted) return null;
@@ -276,6 +270,7 @@ export function AboutSectionClient({ aboutData, personalData }: AboutSectionClie
         {/* ════════════════════════════════════════════════════
             VALUES & EXPERTISES — BENTO GRID LAYOUT
         ════════════════════════════════════════════════════ */}
+        {aboutData.values.length > 0 && (
         <div className="pt-14 mt-14 border-t border-[var(--window-border)]">
           <motion.div
             variants={containerVariants}
@@ -380,6 +375,7 @@ export function AboutSectionClient({ aboutData, personalData }: AboutSectionClie
             })}
           </motion.div>
         </div>
+        )}
 
       </div>
     </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { type TabConfig, type WindowTab, TABS_CONFIG } from "./heroTabsConfig";
+import { type WindowTab, TABS_CONFIG } from "./heroTabsConfig";
 
 /* ============================================================
    HERO TABS COMPONENT

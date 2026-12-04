@@ -4,8 +4,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useTheme } from "next-themes";
 import * as THREE from "three";
-import { motionTokens, springs } from "@/lib/motion-tokens";
-import { useShouldAnimate, useSafeMotion } from "@/hooks/use-reduced-motion";
+import { useShouldAnimate } from "@/hooks/use-reduced-motion";
 
 interface ScrollProgressPathProps {
   className?: string;
@@ -160,14 +159,6 @@ function PathSystem({
 
     return { lineGeometry: baseTube, progressLineGeometry: progressTube };
   }, [points, lineWidth]);
-
-  // Create point geometries
-  const pointGeometries = useMemo(() => {
-    return points.map((_, index) => {
-      const geometry = new THREE.SphereGeometry(pointSize, 16, 16);
-      return geometry;
-    });
-  }, [points, pointSize]);
 
   return (
     <group>
